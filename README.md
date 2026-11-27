@@ -68,8 +68,10 @@ An analytics project that explores which factors relate to a movie's box office 
 
 ```bash
 # 1. Clone the repository
-git clone https://github.com/Sakshi-hub24/<repo-name>.git
-cd <repo-name>
+git clone https://github.com/Sakshi-hub24/DAMajorproject--bollywood-box-office-analysis
+.git
+cd DAMajorproject--bollywood-box-office-analysis
+
 
 # 2. Install dependencies
 pip install pandas numpy scikit-learn matplotlib seaborn
