@@ -1,100 +1,99 @@
-# DAMajorproject--Movie-Analytics.github.io
-# 🎬 Bollywood Box Office Success Factor Analysis
+# Bollywood Box Office Analysis
 
-A data-driven project analyzing the key factors that influence the commercial success of Bollywood movies. This includes exploratory data analysis (EDA), visual dashboards, and predictive modeling using Python and Power BI.
+An analytics project that explores which factors relate to a movie's box office collection, using **Python (EDA and regression)** and an interactive **Power BI** dashboard.
 
----
+## Dashboard preview
 
-## 📌 Project Overview
+![Power BI dashboard](Movie%20Dashboard/Screenshot%202025-05-30%20111043.png)
 
-This project aims to:
-- Identify the primary factors influencing box office collections.
-- Analyze the impact of genre, budget, ratings, runtime, release timing, actors, and directors.
-- Build a predictive model to estimate box office revenue before a film's release.
-- Provide interactive dashboards for business stakeholders.
+## Highlights
 
----
+- Explored **10,000 movie records** (15 columns, no missing values) covering genre, director, lead actor, budget, ratings, runtime, language, release month and certification.
+- Visualized box office distribution, budget vs revenue, ratings vs revenue, genre and language mix, runtime, release month and a correlation heatmap.
+- Found that **budget is the strongest driver of box office** (correlation of about 0.71), while IMDb rating, TMDB rating and runtime show almost no relationship.
+- Built a **Linear Regression** model to predict `BoxOffice_INR`, evaluated on a held-out 20% test set against a baseline:
 
-## 📁 Contents
+| Model | R² | Mean absolute error |
+|---|---|---|
+| Baseline (predict the average) | about 0.00 | about ₹17.9 crore |
+| Linear Regression | about 0.50 | about ₹11.8 crore |
 
-├── bollywood_movie_analytics.csv # Movie dataset
-├── ProjDA.py # Python script for analysis and modeling
-├── PowerBI Dashboard (Screenshot).png # Dashboard preview
-├── Movie_Analytics_Presentation.pptx # Final presentation
-├── README.md # Project documentation
+- Built a **Power BI** dashboard with Genre, Director and Release Month slicers.
 
+## Tech stack
 
----
+| Area | Tools |
+|---|---|
+| Language | Python |
+| Data handling | Pandas, NumPy |
+| Visualization | Matplotlib, Seaborn, Power BI |
+| Modelling | scikit-learn (LinearRegression) |
 
-## 🔍 Exploratory Data Analysis (EDA)
+## Dataset
 
-The analysis covers:
-- Distribution of box office collections
-- Relationship between budget and revenue
-- IMDb & TMDB ratings vs. box office
-- Genre and language performance
-- Seasonal trends by release month
-- Runtime and collection patterns
-- Correlation heatmap
+- A publicly available Bollywood movie dataset, included in this repo as `bollywood_movie_analytics.csv`.
+- 10,000 rows and 15 columns: `Title`, `Year`, `Genre`, `Director`, `Lead_Actor`, `Budget_INR`, `BoxOffice_INR`, `IMDb_Rating`, `TMDB_Rating`, `BoxOfficeMojo_Score`, `Duration_Minutes`, `Language`, `Production_House`, `Release_Month`, `Certification`.
+- **Note:** the data appears to be synthetic. It contains only 29 unique titles repeated with different years, genres and ratings, and the ratings are essentially random. This project therefore demonstrates the **analytics workflow and tooling**, not real industry conclusions.
 
-Visualizations created using:
+## Key findings (from this dataset)
 
-- `matplotlib`, `seaborn`, `pandas`
+- **Budget matters most:** budget and box office have a correlation of about 0.71. Roughly 11% of movies earn less than their budget.
+- **Ratings do not explain revenue here:** IMDb and TMDB ratings both have a correlation of about 0 with box office, and runtime is also about 0.
+- **Genre and release month differences are small:** average box office by genre ranges only from about ₹27 to ₹28.5 crore, and May is the highest month by a small margin.
+- **Directors and lead actors:** average box office per director or actor varies only slightly (roughly ₹26 to ₹30 crore), so no strong star effect is visible.
 
----
+## Approach
 
-## 📊 Dashboard (Power BI)
+1. **Load and inspect:** check shape, data types and missing values.
+2. **EDA:** distributions, scatter plots, line plots, box plots and a correlation heatmap.
+3. **Modelling:** one-hot encode `Genre`, use `Budget_INR`, `IMDb_Rating`, `TMDB_Rating` and `Duration_Minutes` as features, split 80/20, and train Linear Regression.
+4. **Evaluate:** R², MAE and MSE on the test set, compared with an average-value baseline.
+5. **Dashboard:** summarize genre, director, language, budget and rating views in Power BI.
 
-The Power BI dashboard includes:
-- Genre-wise Mojo Score
-- Director-wise performance by month
-- Budget vs. Box Office by genre
-- Language and genre heatmaps
-- Ratings and audience feedback by genre
+## Project structure
 
-👉 View screenshot in `Screenshot 2025-05-30 111043.png`
+```
+.
+├── Movie.py/
+│   └── ProjDA.py                   # EDA and regression script
+├── Movie Dashboard/
+│   ├── Movie.pbix
+│   └── Screenshot 2025-05-30 111043.png
+├── Movie PPT/                      # project presentation (PDF and PPTX)
+├── bollywood_movie_analytics.csv
+└── README.md
+```
 
----
+## How to run
 
-## 🤖 Predictive Modeling
+```bash
+# 1. Clone the repository
+git clone https://github.com/Sakshi-hub24/<repo-name>.git
+cd <repo-name>
 
-- **Model Used:** Linear Regression
-- **Features:** Budget, IMDb Rating, TMDB Rating, Runtime, Genre (encoded)
-- **Target:** BoxOffice_INR
-- **Evaluation Metrics:**
-  - R² Score
-  - Mean Absolute Error (MAE)
-  - Mean Squared Error (MSE)
+# 2. Install dependencies
+pip install pandas numpy scikit-learn matplotlib seaborn
 
-> 📈 The model performs moderately well in predicting average-range movies but underestimates blockbusters, suggesting potential for future improvements using more advanced models.
+# 3. Run the analysis
+python "Movie.py/ProjDA.py"
+```
 
----
+The script reads `bollywood_movie_analytics.csv`, so run it from a folder where that path is valid, or update the file path at the top of the script. To explore the dashboard, open `Movie.pbix` in Power BI Desktop.
 
-## 📌 Key Insights
+## Limitations
 
-- 🎬 Thriller & Drama genres earn the highest revenue.
-- 💰 Higher budgets generally lead to better earnings.
-- 🌟 Top directors and actors significantly boost revenue.
-- 📆 Certain months like May, April, and November show slightly stronger box office performance.
-- 🎯 Ratings (IMDb, TMDB) positively correlate with success.
-- 📉 Runtime shows weak correlation with revenue.
+- The dataset looks synthetic, so findings should not be treated as real-world insights.
+- Only a single linear model is used, with one train/test split and no cross-validation.
+- Only `Genre` is encoded as a category. Director, actor, language, month and certification are not used by the model.
+- Linear Regression is likely to underestimate high-grossing films.
 
----
+## Future improvements
 
-## 🛠️ Tech Stack
+- Compare **Random Forest** and **Gradient Boosting** against Linear Regression, with cross-validation.
+- Add an **ROI** measure (box office ÷ budget) to the dashboard and analysis.
+- Include more categorical features (language, month, certification, director) in the model.
+- Repeat the analysis on a real dataset, for example by pulling data from the IMDb or TMDB APIs.
 
-- **Language:** Python 3.11+
-- **Libraries:** pandas, numpy, seaborn, matplotlib, scikit-learn
-- **Visualization:** Power BI
-- **Model:** Linear Regression
+## Author
 
----
-
-🤝 Acknowledgements
-IMDb & TMDB for ratings reference
-
-Publicly available Bollywood datasets
-
-Inspiration from real-world entertainment analytics.
-
-Thank You!
+**Sakshi Ambali**: [LinkedIn](https://linkedin.com/in/sakshi-ambali-83b0873a4) | [GitHub](https://github.com/Sakshi-hub24)
